@@ -1,0 +1,536 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background-color: beige;
+}
+
+@font-face {
+  font-family: sui;
+  src: url(SuisseIntl-Light.ttf);
+}
+
+.loader {
+  width: 100%;
+  height: 100vh;
+  background-color: black;
+  position: absolute;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1vw;
+}
+
+.loader h2 {
+  color: #fff;
+  font-family: sui;
+  font-weight: 100;
+  font-size: 2vw;
+}
+
+nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3vw 3.5vw;
+  position: fixed;
+  top: 0;
+  z-index: 5;
+}
+
+a#menu1 {
+  display: block;
+}
+
+i#menu2 {
+  display: none;
+}
+
+nav h5 {
+  font-family: sui;
+  font-size: 1.4vw;
+  position: relative;
+  /* padding-bottom: 0.1vw; */
+}
+
+nav h5::after {
+  content: "";
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: right;
+  height: 1px;
+  background-color: #fff;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  transition: transform ease 0.3s;
+}
+
+nav h5:hover::after {
+  /* animation: line .5s linear; */
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform ease 0.3s;
+}
+
+nav h5 a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Page 1 */
+#page1 {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+.play {
+  width: 7.5vw;
+  height: 7.5vw;
+  background-color: #ff5f38;
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: sui;
+  font-size: 1.2vw;
+  transform: translate(-50%, -50%);
+}
+
+#page1 .page1-overlay {
+  width: 100%;
+  height: 100vh;
+  background-color: #0000002f;
+  /* opacity: 0; */
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: end;
+  padding: 0vw 3.5vw;
+  padding-bottom: 2vw;
+}
+
+#page1 .page1-overlay svg {
+  position: relative;
+  z-index: 6;
+}
+
+#page1 video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+}
+
+/* Page 2 */
+#page2 {
+  width: 100%;
+  height: 100vh;
+  background-color: beige;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#page2 p {
+  font-size: 3vw;
+  width: 75%;
+  color: #4342428a;
+  /* line-height: 4vw;   */
+  font-family: sui;
+}
+
+/* Page 3 */
+#page3 {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+.page3-top {
+  /* background-color: red; */
+  text-align: center;
+  padding: 4vw 0;
+  margin-bottom: 3vw;
+}
+
+.page3-top h4 {
+  font-size: 1.2vw;
+  font-weight: 500;
+  font-family: sui;
+  padding-bottom: 2vw;
+}
+
+.page3-top h4 span {
+  font-size: 0.8vw;
+  padding: 3px 8px;
+  background-color: #000;
+  color: #fff;
+  border-radius: 50px;
+}
+
+.page3-top h2 {
+  font-size: 3.5vw;
+  font-family: sui;
+  font-weight: 500;
+  line-height: 4vw;
+}
+
+.page3-bottom {
+  width: 100%;
+  height: 85vh;
+  /* background-color: #555; */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0vw 3.5vw;
+  position: relative;
+}
+
+.page3-bottom .card {
+  width: 32%;
+  height: 100%;
+  /* background-color: red; */
+  position: relative;
+}
+
+.page3-bottom .card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page3-bottom .card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: all ease 0.5s;
+}
+
+.page3-bottom .card:hover video {
+  opacity: 1;
+  transition: all ease 0.5s;
+}
+
+/* Page 4 */
+#page4 {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#page4 .video-container {
+  width: 92.5%;
+  height: 90%;
+  margin-top: 5vw;
+  display: flex;
+  justify-content: center;
+}
+
+#page4 .video-container video {
+  width: 30%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Page 5 */
+#page5 {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  padding: 6vw 0vw;
+}
+
+.page5-top {
+  /* background-color: red; */
+  width: 94%;
+  margin-left: 3%;
+  border-bottom: 1px solid #dadada;
+}
+
+.page5-top h1 {
+  /* background-color: red; */
+  font-size: 8vw;
+  font-family: sui;
+}
+
+.page5-bottom {
+  width: 100%;
+  height: 60vh;
+  /* background-color: red; */
+  position: relative;
+  margin-top: -2%;
+}
+
+/* Swiper */
+.swiper {
+  width: 140%;
+  height: 100%;
+}
+
+.swiper-slide {
+  /* background: #444; */
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+
+.swiper-slide img {
+  /* display: block; */
+  width: 15%;
+  object-fit: cover;
+}
+
+.swiper {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 600px) {
+  * {
+    /* border: 1px solid red; */
+  }
+
+  /* Navbar */
+  nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5.5vw 4.5vw;
+    position: fixed;
+    top: 0;
+    z-index: 5;
+  }
+
+  nav .nav-part2 h5:nth-child(1) {
+    display: none;
+  }
+
+  nav h5 {
+    font-family: sui;
+    font-size: 5vw;
+    position: relative;
+    /* padding-bottom: 0.1vw; */
+  }
+
+  nav .nav-part2 h5:nth-child(1) {
+    display: none;
+  }
+
+  i#menu2 {
+    display: block;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  a#menu1 {
+    display: none;
+  }
+
+  /* Page 1 */
+  #page1 {
+    height: 100svh;
+  }
+
+  #page1 .page1-overlay {
+    width: 100%;
+    height: 100svh;
+    background-color: #0000002f;
+    /* opacity: 0; */
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    align-items: end;
+    padding: 0vw 4.5vw;
+    padding-bottom: 5vw;
+  }
+
+  /* Page 2 */
+  #page2 {
+    width: 100%;
+    height: 100svh;
+    background-color: beige;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #page2 p {
+    font-size: 6vw;
+    width: 80%;
+
+    color: #4342428a;
+    /* line-height: 4vw;   */
+    font-family: sui;
+  }
+
+  /* Page 3 */
+  #page3 {
+    min-height: 200svh;
+  }
+
+  .page3-top {
+    /* background-color: red; */
+    text-align: center;
+    padding: 4vw 0;
+    margin-bottom: 10vw;
+  }
+
+  .page3-top h4 {
+    font-size: 4.2vw;
+    font-weight: 500;
+    font-family: sui;
+    padding-bottom: 5.5vw;
+  }
+
+  .page3-top h4 span {
+    font-size: 2.8vw;
+    padding: 3px 8px;
+    background-color: #000;
+    color: #fff;
+    border-radius: 50px;
+  }
+
+  .page3-top h2 {
+    font-size: 8vw;
+    font-family: sui;
+    font-weight: 500;
+    line-height: 9vw;
+  }
+
+  .page3-bottom {
+    width: 100%;
+    height: 85svh;
+    /* background-color: #555; */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    gap: 2vw;
+    padding: 0vw 3.5vw;
+    position: relative;
+  }
+
+  .page3-bottom .card {
+    width: 100%;
+    height: 100%;
+    /* background-color: red; */
+    position: relative;
+  }
+
+  .page3-bottom .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .page3-bottom .card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: all ease 0.5s;
+  }
+
+  .page3-bottom .card:hover video {
+    opacity: 1;
+    transition: all ease 0.5s;
+  }
+
+  /* Page 4 */
+  #page4 {
+    height: 100svh;
+  }
+
+  #page4 .video-container {
+    width: 92.5%;
+    height: 90%;
+    display: flex;
+    justify-content: center;
+  }
+
+  #page4 .video-container video {
+    width: 30%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Page 5 */
+  #page5 {
+    height: 70svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    padding-bottom: 15vw;
+  }
+
+  .page5-top {
+    /* background-color: red; */
+    width: 94%;
+    margin-left: 3%;
+    border-bottom: 1px solid #dadada;
+  }
+
+  .page5-top h1 {
+    font-size: 14vw;
+  }
+
+  .page5-bottom {
+    height: 20svh;
+    /* background-color: black; */
+  }
+
+  /* Swiper */
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+
+  .swiper-slide {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+  }
+
+  .swiper-slide img {
+    width: 19%;
+    object-fit: cover;
+  }
+
+  .loader{
+    height: 100svh;
+    gap: 1.5vw;
+  }
+
+  .loader h2 {
+    font-size: 5.5vw;
+  }
+}
